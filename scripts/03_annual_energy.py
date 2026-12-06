@@ -31,4 +31,4 @@ h = ax.hist2d(df.tp, df.hs, bins=[np.arange(2, 22, 1), np.arange(0, 9, 0.5)], cm
 fig.colorbar(h[3], ax=ax, label="records")
 ax.set_xlabel("Tp [s]"); ax.set_ylabel("Hs [m]")
 ax.set_title(f"NDBC {station} sea states {y0}-{y1}")
-fig.tight_layout(); fig.savefig("figures/03_scatter_46050.png", dpi=150)
+fig.tight_layout(); fig.savefig(f"figures/03_scatter_{station}.png", dpi=150)
