@@ -17,6 +17,9 @@ metocean data, and a fast surrogate for design exploration.
   (|F3| -> rho g A_wp, RAO -> 1) are recovered. These are unit tests.
 - Heave natural period is about **5.6 s**. The capture width ratio peaks at **0.38** at Tp = 6 s and falls
   to about 0.2 at Tp = 10 s. That is a mismatch with Oregon swell, which the design study addresses.
+- **Oregon site (NDBC 46050, 2019-2023, 53,261 sea states; median Hs 2.0 m, Tp 10.8 s):**
+  mean absorbed power **62 kW** (unconstrained linear), about **540 MWh/yr**. With a 100 kW rated
+  PTO: 48 kW mean, **48% capacity factor**, 421 MWh/yr.
 - **Surrogate:** held-out error in mean absorbed power **under 1%** (max), and it answers in microseconds instead of seconds
   per BEM design. Power per displaced tonne is highest for small, shallow-draft bodies.
 
@@ -30,6 +33,9 @@ metocean data, and a fast surrogate for design exploration.
 - **Sea states:** JONSWAP (gamma = 3.3) normalised so that 4 sqrt(m0) = Hs. Absorbed power is
   `P = integral of B_pto w^2 |X/a|^2 S(w) dw`.
 - **Metocean:** NDBC standard-meteorological files (WVHT, DPD). Missing values (99) are removed.
+- **Oregon site (NDBC 46050, 2019-2023, 53,261 sea states; median Hs 2.0 m, Tp 10.8 s):**
+  mean absorbed power **62 kW** (unconstrained linear), about **540 MWh/yr**. With a 100 kW rated
+  PTO: 48 kW mean, **48% capacity factor**, 421 MWh/yr.
 - **Surrogate:** Latin-hypercube design of experiments, thin-plate-spline RBF on scaled inputs.
 
 ## Limitations (deliberate, for a first model)

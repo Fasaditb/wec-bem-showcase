@@ -29,7 +29,8 @@ def make_body(radius: float, draft: float, resolution=(8, 24, 10)):
         length=2 * draft, radius=radius, center=(0, 0, 0), resolution=resolution
     ).immersed_part()
     # an internal lid at the waterplane removes BEM "irregular frequencies"
-    lid = mesh.generate_lid(z=mesh.lowest_lid_position(omega_max=3.0))
+    with np.errstate(invalid="ignore"):  # small bodies: helper returns z=0, which is fine
+        lid = mesh.generate_lid(z=mesh.lowest_lid_position(omega_max=3.0))
     body = cpt.FloatingBody(mesh=mesh, lid_mesh=lid, dofs=cpt.rigid_body_dofs(rotation_center=(0, 0, 0)),
                             center_of_mass=(0, 0, -draft / 2), name="cyl")
     body = body.with_only_dofs(["Heave"])

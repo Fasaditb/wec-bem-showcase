@@ -11,7 +11,7 @@ from scipy.interpolate import RBFInterpolator
 from wecbem.hydro import solve_heave, RHO
 from wecbem.seastate import best_damping
 
-OMEGA = np.linspace(0.25, 2.2, 30)
+OMEGA = np.linspace(0.25, 2.0, 30)   # stays within mesh resolution for the largest bodies
 SEAS = [(1.5, 8.0), (2.5, 10.0), (4.0, 12.0)]   # representative sea states (Hs, Tp)
 WEIGHTS = [0.5, 0.35, 0.15]
 
