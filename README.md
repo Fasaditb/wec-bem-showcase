@@ -17,9 +17,17 @@ metocean data, and a fast surrogate for design exploration.
   (|F3| -> rho g A_wp, RAO -> 1) are recovered. These are unit tests.
 - Heave natural period is about **5.6 s**. The capture width ratio peaks at **0.38** at Tp = 6 s and falls
   to about 0.2 at Tp = 10 s. That is a mismatch with Oregon swell, which the design study addresses.
-- **Oregon site (NDBC 46050, 2019-2023, 53,261 sea states; median Hs 2.0 m, Tp 10.8 s):**
-  mean absorbed power **62 kW** (unconstrained linear), about **540 MWh/yr**. With a 100 kW rated
-  PTO: 48 kW mean, **48% capacity factor**, 421 MWh/yr.
+- **Two sites, same device** (NOAA NDBC, 2019-2023, unconstrained linear power):
+
+  | Site | Sea states | Median Hs / Tp | Mean power | Annual energy | Capacity factor at 100 kW |
+  |---|---|---|---|---|---|
+  | 46050, off Newport, Oregon | 53,261 | 2.0 m / 10.8 s | **62 kW** | ~540 MWh | 48% |
+  | 42001, central Gulf of Mexico | 27,014 | 1.0 m / 5.9 s | **16.5 kW** | ~145 MWh | 16% |
+
+  The Gulf's short waves sit right at the buoy's 5.6 s heave resonance, yet it produces about
+  4 times less power. Absorbed power scales with Hs^2, so wave height beats tuning. In Oregon the
+  limit is the opposite: long swell well above resonance, so a deeper or heavier body (or
+  reactive control) is the next design step.
 - **Surrogate:** held-out error in mean absorbed power **under 1%** (max), and it answers in microseconds instead of seconds
   per BEM design. Power per displaced tonne is highest for small, shallow-draft bodies.
 
