@@ -64,5 +64,4 @@ python scripts/03_annual_energy.py 46050 2019 2023   # downloads NOAA data once
 python scripts/04_surrogate.py
 ```
 
-Built with AI-assisted coding (Claude). Every result is checked against physics (Haskind relation,
-long-wave limits) and automated tests.
+Every result is checked against physics (Haskind relation, long-wave limits) and automated tests.
